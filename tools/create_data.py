@@ -5,9 +5,6 @@
 # ---------------------------------------------
 from data_converter.create_gt_database import create_groundtruth_database
 from data_converter import nuscenes_converter as nuscenes_converter
-from data_converter import lyft_converter as lyft_converter
-from data_converter import kitti_converter as kitti
-from data_converter import indoor_converter as indoor
 import argparse
 from os import path as osp
 import sys
@@ -26,6 +23,7 @@ def kitti_data_prep(root_path, info_prefix, version, out_dir):
         version (str): Dataset version.
         out_dir (str): Output directory of the groundtruth database info.
     """
+    from data_converter import kitti_converter as kitti
     kitti.create_kitti_info_file(root_path, info_prefix)
     kitti.create_reduced_point_cloud(root_path, info_prefix)
 
@@ -104,6 +102,7 @@ def lyft_data_prep(root_path, info_prefix, version, max_sweeps=10):
         max_sweeps (int, optional): Number of input consecutive frames.
             Defaults to 10.
     """
+    from data_converter import lyft_converter as lyft_converter
     lyft_converter.create_lyft_infos(
         root_path, info_prefix, version=version, max_sweeps=max_sweeps)
 
@@ -117,6 +116,7 @@ def scannet_data_prep(root_path, info_prefix, out_dir, workers):
         out_dir (str): Output directory of the generated info file.
         workers (int): Number of threads to be used.
     """
+    from data_converter import indoor_converter as indoor
     indoor.create_indoor_info_file(
         root_path, info_prefix, out_dir, workers=workers)
 
@@ -130,6 +130,7 @@ def s3dis_data_prep(root_path, info_prefix, out_dir, workers):
         out_dir (str): Output directory of the generated info file.
         workers (int): Number of threads to be used.
     """
+    from data_converter import indoor_converter as indoor
     indoor.create_indoor_info_file(
         root_path, info_prefix, out_dir, workers=workers)
 
@@ -143,6 +144,7 @@ def sunrgbd_data_prep(root_path, info_prefix, out_dir, workers):
         out_dir (str): Output directory of the generated info file.
         workers (int): Number of threads to be used.
     """
+    from data_converter import indoor_converter as indoor
     indoor.create_indoor_info_file(
         root_path, info_prefix, out_dir, workers=workers)
 
@@ -163,6 +165,7 @@ def waymo_data_prep(root_path,
         max_sweeps (int): Number of input consecutive frames. Default: 5 \
             Here we store pose information of these frames for later use.
     """
+    from data_converter import kitti_converter as kitti
     from tools.data_converter import waymo_converter as waymo
 
     splits = ['training', 'validation', 'testing']
